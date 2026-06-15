@@ -31,12 +31,10 @@
   const svg = document.querySelector('svg')!;
   const path = document.querySelector<SVGPathElement>('#path')!;
   const hit = document.querySelector<SVGPathElement>('#hit')!;
-
   let connected = false;
   let currentTween: gsap.core.Tween | null = null;
   const startY = 200;
   const base = `M0,${startY} Q400,${startY} 800,${startY}`;
-
   svg.addEventListener('pointermove', e => {
     const rect = svg.getBoundingClientRect();
     const y = (e.clientY - rect.top) * (400 / rect.height);
