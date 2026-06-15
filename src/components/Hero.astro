@@ -1,10 +1,27 @@
-<svg viewBox="0 0 800 400">
-  <linearGradient id="grad" x1="0" y1="0" x2="596" y2="600" gradientUnits="userSpaceOnUse">
-    <stop offset="0.2" stop-color="rgb(255, 135, 9)" />
-    <stop offset="0.7" stop-color="rgb(247, 189, 248)" />
+<svg viewBox='0 0 800 400'>
+  <linearGradient
+    id='grad'
+    x1='0'
+    y1='0'
+    x2='596'
+    y2='600'
+    gradientUnits='userSpaceOnUse'
+  >
+    <stop offset='0.2' stop-color='rgb(255, 135, 9)'></stop>
+    <stop offset='0.7' stop-color='rgb(247, 189, 248)'></stop>
   </linearGradient>
-  <path id="path" d="M0,200 Q400,200 800,200" stroke="url(#grad)" stroke-width="2" fill="none" />
-  <path id="hit" d="M0,200 Q400,200 800,200" stroke="transparent" stroke-width="60" fill="none" />
+  <path
+    id='path'
+    d='M0,200 Q400,200 800,200'
+    stroke='url(#grad)'
+    stroke-width='2'
+    fill='none'></path>
+  <path
+    id='hit'
+    d='M0,200 Q400,200 800,200'
+    stroke='transparent'
+    stroke-width='60'
+    fill='none'></path>
 </svg>
 
 <script>
@@ -13,16 +30,16 @@
 
   gsap.registerPlugin(MorphSVGPlugin);
 
-  const svg = document.querySelector("svg")!;
-  const path = document.querySelector<SVGPathElement>("#path")!;
-  const hit = document.querySelector<SVGPathElement>("#hit")!;
+  const svg = document.querySelector('svg')!;
+  const path = document.querySelector<SVGPathElement>('#path')!;
+  const hit = document.querySelector<SVGPathElement>('#hit')!;
 
   let connected = false;
   let currentTween: gsap.core.Tween | null = null;
   const startY = 200;
   const base = `M0,${startY} Q400,${startY} 800,${startY}`;
 
-  svg.addEventListener("pointermove", (e) => {
+  svg.addEventListener('pointermove', e => {
     const rect = svg.getBoundingClientRect();
     const y = (e.clientY - rect.top) * (400 / rect.height);
     const overPath = e.target === hit;
@@ -38,18 +55,18 @@
       currentTween = gsap.to(path, {
         morphSVG: `M0,${startY} Q400,${cy} 800,${startY}`,
         duration: 0.3,
-        ease: "power2.out",
+        ease: 'power2.out'
       });
     }
   });
 
-  svg.addEventListener("pointerleave", () => {
+  svg.addEventListener('pointerleave', () => {
     connected = false;
     if (currentTween) currentTween.kill();
     gsap.to(path, {
       morphSVG: base,
       duration: 0.9,
-      ease: "elastic.out(1,0.3)",
+      ease: 'elastic.out(1,0.3)'
     });
   });
 </script>
