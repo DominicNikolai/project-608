@@ -1,0 +1,55 @@
+<svg viewBox="0 0 800 400">
+  <linearGradient id="grad" x1="0" y1="0" x2="596" y2="600" gradientUnits="userSpaceOnUse">
+    <stop offset="0.2" stop-color="rgb(255, 135, 9)" />
+    <stop offset="0.7" stop-color="rgb(247, 189, 248)" />
+  </linearGradient>
+  <path id="path" d="M0,200 Q400,200 800,200" stroke="url(#grad)" stroke-width="2" fill="none" />
+  <path id="hit" d="M0,200 Q400,200 800,200" stroke="transparent" stroke-width="60" fill="none" />
+</svg>
+
+<script>
+  import gsap from 'gsap';
+  import MorphSVGPlugin from 'gsap/MorphSVGPlugin';
+
+  gsap.registerPlugin(MorphSVGPlugin);
+
+  const svg = document.querySelector("svg")!;
+  const path = document.querySelector<SVGPathElement>("#path")!;
+  const hit = document.querySelector<SVGPathElement>("#hit")!;
+
+  let connected = false;
+  let currentTween: gsap.core.Tween | null = null;
+  const startY = 200;
+  const base = `M0,${startY} Q400,${startY} 800,${startY}`;
+
+  svg.addEventListener("pointermove", (e) => {
+    const rect = svg.getBoundingClientRect();
+    const y = (e.clientY - rect.top) * (400 / rect.height);
+    const overPath = e.target === hit;
+
+    if (!connected && overPath) {
+      connected = true;
+      if (currentTween) currentTween.kill();
+    }
+
+    if (connected) {
+      if (currentTween) currentTween.kill();
+      const cy = y * 2 - startY;
+      currentTween = gsap.to(path, {
+        morphSVG: `M0,${startY} Q400,${cy} 800,${startY}`,
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+  });
+
+  svg.addEventListener("pointerleave", () => {
+    connected = false;
+    if (currentTween) currentTween.kill();
+    gsap.to(path, {
+      morphSVG: base,
+      duration: 0.9,
+      ease: "elastic.out(1,0.3)",
+    });
+  });
+</script>
