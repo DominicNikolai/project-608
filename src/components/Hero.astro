@@ -39,12 +39,10 @@
     const rect = svg.getBoundingClientRect();
     const y = (e.clientY - rect.top) * (400 / rect.height);
     const overPath = e.target === hit;
-
     if (!connected && overPath) {
       connected = true;
       if (currentTween) currentTween.kill();
     }
-
     if (connected) {
       if (currentTween) currentTween.kill();
       const cy = y * 2 - startY;
@@ -55,7 +53,6 @@
       });
     }
   });
-
   svg.addEventListener('pointerleave', () => {
     connected = false;
     if (currentTween) currentTween.kill();
